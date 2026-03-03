@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>贪吃蛇游戏</h1>
+        <div class="game-info">
+            <div class="score">得分: <span id="score">0</span></div>
+            <div class="level">等级: <span id="level">1</span></div>
+        </div>
+        <div class="game-difficulty">
+            <h3>难度选择</h3>
+            <div class="difficulty-options">
+                <label><input type="radio" name="difficulty" value="easy" checked> 简单</label>
+                <label><input type="radio" name="difficulty" value="medium"> 中等</label>
+                <label><input type="radio" name="difficulty" value="hard"> 困难</label>
+            </div>
+        </div>
+        <div class="game-skin">
+            <h3>蛇身皮肤</h3>
+            <div class="skin-options">
+                <label><input type="radio" name="skin" value="green" checked> 绿色</label>
+                <label><input type="radio" name="skin" value="blue"> 蓝色</label>
+                <label><input type="radio" name="skin" value="red"> 红色</label>
+                <label><input type="radio" name="skin" value="yellow"> 黄色</label>
+            </div>
+        </div>
+        <div class="game-bg">
+            <h3>背景选择</h3>
+            <div class="bg-options">
+                <label><input type="radio" name="bg" value="light" checked> 浅色</label>
+                <label><input type="radio" name="bg" value="dark"> 深色</label>
+                <label><input type="radio" name="bg" value="grid"> 网格</label>
+            </div>
+        </div>
+        <audio id="eatSound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="powerUpSound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-video-game-power-up-2818.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="gameOverSound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-player-losing-or-failing-2042.mp3" type="audio/mpeg">
+        </audio>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="game-controls">
+            <button id="startBtn">开始游戏</button>
+            <button id="pauseBtn">暂停游戏</button>
+            <button id="resetBtn">重新开始</button>
+        </div>
+        <div class="game-instructions">
+            <h3>操作说明</h3>
+            <p>使用方向键控制蛇的移动方向</p>
+            <p>空格键暂停/继续游戏</p>
+        </div>
+        <div class="game-leaderboard">
+            <h3>积分排行榜</h3>
+            <div id="leaderboard"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
